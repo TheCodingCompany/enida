@@ -7,7 +7,7 @@ data centers, businesses and home users. It watches network traffic and logs, de
 real time, and shares what it learns across every ENIDA sensor, so that one sensor seeing an
 attacker helps all the others recognize it.
 
-> **Status:** early access. [v145](https://github.com/TheCodingCompany/enida/releases/tag/v145), the first public
+> **Status:** early access. [v145.1](https://github.com/TheCodingCompany/enida/releases/tag/v145.1), the first public
 > release, is out for Windows, Linux and macOS. Watch or star this repository to hear about new releases.
 
 ## Install
@@ -15,16 +15,17 @@ attacker helps all the others recognize it.
 **Linux and macOS**, in a terminal:
 
 ```
-curl -fsSL https://github.com/TheCodingCompany/enida/releases/download/v145/install.sh | sudo sh
+curl -fsSL https://github.com/TheCodingCompany/enida/releases/download/v145.1/install.sh | sudo sh
 ```
 
 **Windows:** download and run
-[enida-windows-setup.exe](https://github.com/TheCodingCompany/enida/releases/download/v145/enida-windows-setup.exe)
+[enida-windows-setup.exe](https://github.com/TheCodingCompany/enida/releases/download/v145.1/enida-windows-setup.exe)
 (signed by The Coding Company B.V.).
 
 No account and no server needed. ENIDA runs as a background service. The free version shares attacker data
-(attacking address, kind of attack, time; never files, never your computer's name or address) with the ENIDA platform, so
-that every installation protects the others; that is what makes it free; `enida-dashboard` (or *ENIDA dashboard* in the Windows Start menu) shows the alerts
+(attacking address, kind of attack, time; never files, never your computer's name or address) with the ENIDA platform; that is
+what makes it free. In return your ENIDA knows what all other installations see, so it recognises attackers before they
+reach you; `enida-dashboard` (or *ENIDA dashboard* in the Windows Start menu) shows the alerts
 in your browser. How to check a download before you run it: [SECURITY.md](SECURITY.md). All files and
 the release notes: [Releases](https://github.com/TheCodingCompany/enida/releases).
 

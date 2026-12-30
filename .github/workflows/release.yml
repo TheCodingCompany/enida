@@ -2,14 +2,17 @@
 #   releases/<tag>/urls.txt     one file per line: "<name> <https-url>"
 #   releases/<tag>/SHA256SUMS   sha256sum output for every one of those files
 #   releases/<tag>/NOTES.md     the release notes
-# Each file is downloaded, must match its checksum, and is then attached. No third-party actions; the token is the
-# workflow's own, limited to this repository.
+#   releases/<tag>/SHA256SUMS.asc  the PGP signature of SHA256SUMS (key: ENIDA-release-key.asc in this repository)
+# Each file is downloaded, must match its checksum, gets a build-provenance attestation from GitHub, and is then attached.
+# No third-party actions (only GitHub's own, pinned to a commit); the token is the workflow's own, limited to this repository.
 name: release
 on:
   push:
     tags: ['v*']
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -24,7 +27,9 @@ jobs:
         run: |
           set -euo pipefail
           dir="src/releases/$TAG"
-          test -f "$dir/urls.txt" && test -f "$dir/SHA256SUMS" && test -f "$dir/NOTES.md"
+          test -f "$dir/urls.txt" && test -f "$dir/SHA256SUMS" && test -f "$dir/NOTES.md" && test -f "$dir/SHA256SUMS.asc"
+          gpg --batch --quiet --import src/ENIDA-release-key.asc
+          gpg --batch --verify "$dir/SHA256SUMS.asc" "$dir/SHA256SUMS"
           mkdir out
           while read -r name url; do
             [ -z "$name" ] && continue
@@ -35,7 +40,14 @@ jobs:
           done < "$dir/urls.txt"
           (cd out && sha256sum --strict -c "../$dir/SHA256SUMS")
           test "$(ls out | wc -l)" = "$(grep -c . "$dir/SHA256SUMS")"
+      - name: Attest where the files come from
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
+        with:
+          subject-path: 'out/*'
       - name: Publish
         run: |
           cp "src/releases/$TAG/SHA256SUMS" out/SHA256SUMS.txt
-          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "ENIDA $TAG" --notes-file "src/releases/$TAG/NOTES.md" --verify-tag
+          cp "src/releases/$TAG/SHA256SUMS.asc" out/SHA256SUMS.txt.asc
+          title="ENIDA $TAG"; extra=()
+          if [ -f "src/releases/$TAG/PRERELEASE" ]; then extra+=(--prerelease); title="$title — $(head -1 "src/releases/$TAG/PRERELEASE")"; fi
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "$title" --notes-file "src/releases/$TAG/NOTES.md" --verify-tag "${extra[@]}"

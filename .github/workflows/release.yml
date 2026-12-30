@@ -1,10 +1,12 @@
-# Publishes a release when a version tag (v*) is pushed. The files come from the release folder of that tag:
-#   releases/<tag>/urls.txt     one file per line: "<name> <https-url>"
-#   releases/<tag>/SHA256SUMS   sha256sum output for every one of those files
-#   releases/<tag>/NOTES.md     the release notes
-#   releases/<tag>/SHA256SUMS.asc  the PGP signature of SHA256SUMS (key: ENIDA-release-key.asc in this repository)
-# Each file is downloaded, must match its checksum, gets a build-provenance attestation from GitHub, and is then attached.
-# No third-party actions (only GitHub's own, pinned to a commit); the token is the workflow's own, limited to this repository.
+# Publishes a release when a version tag (v*) is pushed. Everything comes from the release folder of that tag:
+#   releases/<tag>/files/          the files to publish (the tag points at a commit outside main, so main stays small)
+#   releases/<tag>/SHA256SUMS      sha256sum output for every one of those files, nothing more and nothing less
+#   releases/<tag>/SHA256SUMS.asc  the PGP signature of SHA256SUMS, made with the ENIDA release key (fingerprint below)
+#   releases/<tag>/NOTES.md        the release notes
+#   releases/<tag>/PRERELEASE      optional: marks a pre-release; its first line goes into the title
+# The signature must be by the release key, every file must match its checksum, GitHub attests where each file comes from,
+# and then the release is made. No third-party actions (only GitHub's own, pinned to a commit); the token is the workflow's
+# own, limited to this repository.
 name: release
 on:
   push:
@@ -20,32 +22,35 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ github.ref_name }}
+      RELEASE_KEY: 34FADA5D5AB02ED7A640339C0B7E0A00506699C5
     steps:
       - name: Fetch the tag
         run: git clone --quiet --depth 1 --branch "$TAG" "https://github.com/${GITHUB_REPOSITORY}.git" src
-      - name: Download and verify
+      - name: Verify
         run: |
           set -euo pipefail
           dir="src/releases/$TAG"
-          test -f "$dir/urls.txt" && test -f "$dir/SHA256SUMS" && test -f "$dir/NOTES.md" && test -f "$dir/SHA256SUMS.asc"
+          for f in SHA256SUMS SHA256SUMS.asc NOTES.md; do test -f "$dir/$f" || { echo "missing: $f"; exit 1; }; done
+          test -d "$dir/files" || { echo "missing: files/"; exit 1; }
+          export GNUPGHOME=$(mktemp -d)
           gpg --batch --quiet --import src/ENIDA-release-key.asc
-          gpg --batch --verify "$dir/SHA256SUMS.asc" "$dir/SHA256SUMS"
+          gpg --batch --status-fd 1 --verify "$dir/SHA256SUMS.asc" "$dir/SHA256SUMS" > status
+          grep -q "^\[GNUPG:\] VALIDSIG $RELEASE_KEY " status || { echo "not signed by the ENIDA release key"; cat status; exit 1; }
           mkdir out
-          while read -r name url; do
-            [ -z "$name" ] && continue
+          while read -r sum name; do
             [[ "$name" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad file name: $name"; exit 1; }
-            [[ "$url" == https://* ]] || { echo "not https: $url"; exit 1; }
-            grep -qE "^[0-9a-f]{64}  $name\$" "$dir/SHA256SUMS" || { echo "no checksum for $name"; exit 1; }
-            curl -fsSL --proto '=https' --tlsv1.2 --max-filesize 500000000 -o "out/$name" "$url"
-          done < "$dir/urls.txt"
+            test -f "$dir/files/$name" -a ! -L "$dir/files/$name" || { echo "missing file: $name"; exit 1; }
+            cp "$dir/files/$name" "out/$name"
+          done < "$dir/SHA256SUMS"
           (cd out && sha256sum --strict -c "../$dir/SHA256SUMS")
-          test "$(ls out | wc -l)" = "$(grep -c . "$dir/SHA256SUMS")"
+          test "$(ls "$dir/files" | wc -l)" = "$(ls out | wc -l)" || { echo "files/ has files that SHA256SUMS does not name"; exit 1; }
       - name: Attest where the files come from
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
         with:
           subject-path: 'out/*'
       - name: Publish
         run: |
+          set -euo pipefail
           cp "src/releases/$TAG/SHA256SUMS" out/SHA256SUMS.txt
           cp "src/releases/$TAG/SHA256SUMS.asc" out/SHA256SUMS.txt.asc
           title="ENIDA $TAG"; extra=()

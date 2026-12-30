@@ -7,7 +7,7 @@ data centers, businesses and home users. It watches network traffic and logs, de
 real time, and shares what it learns across every ENIDA sensor, so that one sensor seeing an
 attacker helps all the others recognize it.
 
-> **Status:** early access. [v145.1](https://github.com/TheCodingCompany/enida/releases/tag/v145.1), the first public
+> **Status:** early access. [v146](https://github.com/TheCodingCompany/enida/releases/tag/v146), the first public
 > release, is out for Windows, Linux and macOS. Watch or star this repository to hear about new releases.
 
 ## Install
@@ -15,11 +15,11 @@ attacker helps all the others recognize it.
 **Linux and macOS**, in a terminal:
 
 ```
-curl -fsSL https://github.com/TheCodingCompany/enida/releases/download/v145.1/install.sh | sudo sh
+curl -fsSL https://github.com/TheCodingCompany/enida/releases/download/v146/install.sh | sudo sh
 ```
 
 **Windows:** download and run
-[enida-windows-setup.exe](https://github.com/TheCodingCompany/enida/releases/download/v145.1/enida-windows-setup.exe)
+[enida-windows-setup.exe](https://github.com/TheCodingCompany/enida/releases/download/v146/enida-windows-setup.exe)
 (signed by The Coding Company B.V.).
 
 No account and no server needed. ENIDA runs as a background service. The free version shares attacker data

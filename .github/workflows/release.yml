@@ -1,0 +1,41 @@
+# Publishes a release when a version tag (v*) is pushed. The files come from the release folder of that tag:
+#   releases/<tag>/urls.txt     one file per line: "<name> <https-url>"
+#   releases/<tag>/SHA256SUMS   sha256sum output for every one of those files
+#   releases/<tag>/NOTES.md     the release notes
+# Each file is downloaded, must match its checksum, and is then attached. No third-party actions; the token is the
+# workflow's own, limited to this repository.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Fetch the tag
+        run: git clone --quiet --depth 1 --branch "$TAG" "https://github.com/${GITHUB_REPOSITORY}.git" src
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          dir="src/releases/$TAG"
+          test -f "$dir/urls.txt" && test -f "$dir/SHA256SUMS" && test -f "$dir/NOTES.md"
+          mkdir out
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            [[ "$name" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad file name: $name"; exit 1; }
+            [[ "$url" == https://* ]] || { echo "not https: $url"; exit 1; }
+            grep -qE "^[0-9a-f]{64}  $name\$" "$dir/SHA256SUMS" || { echo "no checksum for $name"; exit 1; }
+            curl -fsSL --proto '=https' --tlsv1.2 --max-filesize 500000000 -o "out/$name" "$url"
+          done < "$dir/urls.txt"
+          (cd out && sha256sum --strict -c "../$dir/SHA256SUMS")
+          test "$(ls out | wc -l)" = "$(grep -c . "$dir/SHA256SUMS")"
+      - name: Publish
+        run: |
+          cp "src/releases/$TAG/SHA256SUMS" out/SHA256SUMS.txt
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "ENIDA $TAG" --notes-file "src/releases/$TAG/NOTES.md" --verify-tag

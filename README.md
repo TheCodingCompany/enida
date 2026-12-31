@@ -46,7 +46,7 @@ the release notes: [Releases](https://github.com/TheCodingCompany/enida/releases
 
 - **Network first.** Detection from network traffic (live interface, pcap/pcapng, NetFlow, sFlow),
   with logs as an extra layer of detail: syslog, web server logs, Zeek and Windows Event Log. On Windows it also
-  reads what the Windows firewall stops, so port scans against a PC are seen without any driver.
+  sees every connection the PC makes, per program, and what the Windows firewall stops, without any driver.
 - **The swarm.** Sensors share attacker signals through a gateway, within one organization, across
   sites and data centers, and (optionally) with the wider ENIDA community. Evidence is weighed per
   independent source, so a single compromised sensor cannot poison the rest.

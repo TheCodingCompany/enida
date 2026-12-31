@@ -22,6 +22,17 @@ curl -fsSL https://github.com/TheCodingCompany/enida/releases/latest/download/in
 [enida-windows-setup.exe](https://github.com/TheCodingCompany/enida/releases/latest/download/enida-windows-setup.exe)
 (signed by The Coding Company B.V.).
 
+**With apt** (Debian, Ubuntu; updates come with `apt upgrade`):
+
+```
+sudo install -d -m 755 /etc/apt/keyrings
+sudo curl -fsSL https://github.com/TheCodingCompany/enida/releases/latest/download/enida-repo-key.asc -o /etc/apt/keyrings/enida.asc
+sudo curl -fsSL https://github.com/TheCodingCompany/enida/releases/latest/download/enida.sources -o /etc/apt/sources.list.d/enida.sources
+sudo apt update && sudo apt install enida
+```
+
+**With dnf** (Fedora, RHEL, AlmaLinux): see the [release notes](https://github.com/TheCodingCompany/enida/releases/latest).
+
 No account and no server needed. ENIDA runs as a background service. The free version shares attacker data
 (attacking address, kind of attack, time; never files, never your computer's name or address) with the ENIDA platform; that is
 what makes it free. In return your ENIDA knows what all other installations see, so it recognises attackers before they
@@ -34,7 +45,8 @@ the release notes: [Releases](https://github.com/TheCodingCompany/enida/releases
 ## Why ENIDA
 
 - **Network first.** Detection from network traffic (live interface, pcap/pcapng, NetFlow, sFlow),
-  with logs as an extra layer of detail: syslog, web server logs, Zeek and Windows Event Log.
+  with logs as an extra layer of detail: syslog, web server logs, Zeek and Windows Event Log. On Windows it also
+  reads what the Windows firewall stops, so port scans against a PC are seen without any driver.
 - **The swarm.** Sensors share attacker signals through a gateway, within one organization, across
   sites and data centers, and (optionally) with the wider ENIDA community. Evidence is weighed per
   independent source, so a single compromised sensor cannot poison the rest.

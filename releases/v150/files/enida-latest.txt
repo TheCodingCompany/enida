@@ -1,0 +1,2 @@
+{"v":1,"product":"enida","version":150,"seq":1798712718,"issued":"2026-12-31T10:25:18Z","valid_until":"2027-04-30T10:25:18Z","security":false,"notes":"https://github.com/TheCodingCompany/enida/releases/tag/v150","key":"0dda049b4219efe6"}
+6ea3a6775a5f771241657d45d4e9e5cbc1b6400eee6e1aeef31752f1daa3bd3578b82ae41500201b5bb19406c09d3c6b8521e15bf4134c156fe2be8289130606

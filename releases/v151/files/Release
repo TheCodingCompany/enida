@@ -1,0 +1,17 @@
+Architectures: amd64
+Date: Thu, 31 Dec 2026 17:29:16 +0000
+Description: ENIDA packages
+Label: ENIDA
+Origin: ENIDA
+MD5Sum:
+ e0d80c3c15dae131f864b771b1f72609              958 Packages
+ cbe7787e0f4c3437709b57ff87c7cf0b              658 Packages.gz
+SHA1:
+ 28a8acef9391fcfbd28981e4c27ef0995823e52f              958 Packages
+ a8b1b81bcdc42b837bae6f33c3410ed9f92d21e7              658 Packages.gz
+SHA256:
+ 42dbe9705ca13ee63d9bbeb1564d8cb7699e04ec06c8d06578284ccac5037c14              958 Packages
+ a91aa3dab2a9a39e70bf22e3f8be4289f3db9d07f13c72d2aca390e1f4b0620d              658 Packages.gz
+SHA512:
+ e8533bfd628445f5daf0bb7cf8539821f5e07ea191430831448b890503c4480d53a478bed90185817424424ec44622faf20fff2fd71ed663f543c9995e0249d7              958 Packages
+ abaf9394b625440039892ba1faf609a232eb4cd5b11c2763cfc8f68ef1d029fe530b0761362a0a0adac3cd597ae558432619cacb31becfcec79d59729e499221              658 Packages.gz

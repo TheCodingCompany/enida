@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://github.com/TheCodingCompany/enida/releases/latest/download/
+Suites: ./
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/enida.asc

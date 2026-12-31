@@ -62,8 +62,9 @@ the release notes: [Releases](https://github.com/TheCodingCompany/enida/releases
 Port scans and service probing · SSH, RDP and web login brute force · password spraying ·
 web attacks and secret-file probing · command-and-control (C2) beaconing · DNS abuse and tunneling ·
 Kerberos attacks (AS-REP roasting, Kerberoasting, pass-the-hash patterns) · DCE/RPC abuse ·
-rogue DHCP/DHCPv6 and layer-2 attacks · data exfiltration patterns · attempts to disable updates or
-antivirus. Coverage is mapped to **MITRE ATT&CK**, with the evidence for each technique.
+rogue DHCP/DHCPv6 and layer-2 attacks · network floods, reflection and amplification (also through sFlow) ·
+data exfiltration patterns · attempts to disable updates or antivirus. Coverage is mapped to **MITRE ATT&CK**, with the
+evidence for each technique; every release is tested again against real attacks.
 
 ## Integrations
 

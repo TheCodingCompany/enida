@@ -26,7 +26,7 @@ No account and no server needed. ENIDA runs as a background service. The free ve
 (attacking address, kind of attack, time; never files, never your computer's name or address) with the ENIDA platform; that is
 what makes it free. In return your ENIDA knows what all other installations see, so it recognises attackers before they
 reach you; `enida-dashboard` (or *ENIDA dashboard* in the Windows Start menu) shows the alerts
-in your browser. How to check a download before you run it: [SECURITY.md](SECURITY.md). All files and
+in your browser, and tells you when a new version is out (it never installs one by itself). How to check a download before you run it: [SECURITY.md](SECURITY.md). All files and
 the release notes: [Releases](https://github.com/TheCodingCompany/enida/releases).
 
 ---

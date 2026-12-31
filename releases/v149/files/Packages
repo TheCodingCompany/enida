@@ -1,0 +1,21 @@
+Package: enida
+Architecture: amd64
+Version: 149
+Priority: optional
+Section: net
+Maintainer: ENIDA release <enida-release@users.noreply.github.com>
+Installed-Size: 27608
+Depends: libc6 (>= 2.34), systemd, iproute2, util-linux
+Filename: enida_149_amd64.deb
+Size: 7083892
+MD5sum: 9e611c82e24ddd83e10f3f4d87adcf06
+SHA1: 6e058afaa4784188a113d4bee07bf0f955bd5432
+SHA256: 2325a56c1a24dfff400266ea7dd3ee275b9f056451747ae4582cc60e0cfe0bd9
+SHA512: a7b2176d6971376594d775e2d33b7ed3ae091b84c53899ebdeb4b8ec52bc9642e1dce65a1aab4ee7f14073c3fc198c40f73d0dc97523c90316e058a3292608e2
+Homepage: https://github.com/TheCodingCompany/enida
+Description: ENIDA attack detection for this machine
+ Watches the network traffic and logs of this machine and reports attacks as they
+ happen: scans, brute force, lateral movement, beacons, DNS and DHCP tricks. Runs as
+ the service nad with only the rights to see packets and read logs. enida-dashboard
+ shows the alerts in the browser.
+

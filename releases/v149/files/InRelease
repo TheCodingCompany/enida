@@ -1,0 +1,36 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: amd64
+Date: Thu, 31 Dec 2026 07:14:12 +0000
+Description: ENIDA packages
+Label: ENIDA
+Origin: ENIDA
+MD5Sum:
+ c09e1acbcc20042bece4b39ae7b39e12              958 Packages
+ 199e8b13acfcd48e64ab34f7f4f95e7b              658 Packages.gz
+SHA1:
+ e193053bd29499b2e747f89a7c5e9ecc349df2c2              958 Packages
+ 88aec0cb340675c535dbad7c239fe47b44fb5ff1              658 Packages.gz
+SHA256:
+ 088f79d1cd333cf8073a95c89e35eb9e9996c2db541167d55a9ff38e7caac640              958 Packages
+ a55cabe3e3b7fd8d82bbd55deece74aeabda989a3a62782b8d21b8547f70423d              658 Packages.gz
+SHA512:
+ 2e75bbc8694ed0c87a3414413f5020dc6f1ea9ef205cdb278cfd7f09255aada481d9ff05b49ae2418b88617bb1d36e0bde3d47b96bb91826280841d1787d3945              958 Packages
+ 0d0a001906b4596e74488f262742f66f52209f5c2faed82b5d1f66f43ef8a0a1bf699430661b7ed5ddeec358167c622e9484c82dbe3db0d9cd12c630eb57c93e              658 Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEE+TpK/HLQe5lhWG5Hpa8bkrfZ4V4FAms2AMQACgkQpa8bkrfZ
+4V4z0hAAnxagmvbJ/KZl+vrM7DQj0GbXjr5baitWa3tLPNRHpM/k1vUJF8CVgT27
+UXjBltFLmsoB38bjg1Qt1eRF1akZPo73t+zYIilzIRkAMFyjAQu2n15Wsvs0HqUP
+39lOs1JmgSocfCQpLELiwXJ+zZYph7bXGHlPr3rhqVCwsiazldH9ijcPdgb3Im4L
+o2O+B8HNFeuRwKS2k91/Bacl3NOEFwoNDJA+SZJdBaKyoW63RJ7lzrYxXSjDzysY
+tUfCi6CPoRCBbu7U+xLEcb3I19z1NYihRiOjnDY3zJGLlw6Gw5YV224UgK0Pdbg7
+7f5qPLyp0fIqCvPSrUZgsKm6nHCrYnxm4/HgmExpmqJnJn0iX/aGdHRmdgyIuQ9G
+agV5WM9uTG60Yz0FOSvnFU6svLTXD9dvxeAzXlt+jyheFk1jAMPYKO7IKYr7DpRn
+19mTNxiJarkgkzGiPwkFziAUGVfzryX2vQowuCFvzbuBaRq2iCduy8pazkbJ1biF
+coB9tSxREs2xihs61qxMVwiPhyv7Gn2//9PThshaHglkxNmXnCBqFH7SFUxjHoEW
+Ui0QwVYWZgVRYeBwHhtMF3wrQbGZPmvKJ7Me/OXQlpzjIweeAd9jR6aTDPCkcDqr
+0cUnTYevgJeBxYVZ+0xgyzcSagys69x13zGAoE3COwsPKSyz2TI=
+=+F2C
+-----END PGP SIGNATURE-----
